@@ -12,6 +12,8 @@ uint16_t led_am;
 void led_init() {
     leds = (CRGB *)malloc(sizeof(CRGB));
     cled = &FastLED.addLeds<LED_CHIP, LED_PIN, LED_ORDER>(leds, 0).setCorrection(TypicalLEDStrip);
+    
+    FastLED.setDither(0); //от морганий на низкой яркости
 }
 
 uint16_t led_amount() {
